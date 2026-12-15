@@ -43,7 +43,7 @@ STATE_FILE = os.path.expanduser("~/.config/ledd/state.json")
 # ========================================================
 
 MODES = ("off", "static", "breathe", "rainbow", "cycle",
-         "comet", "sparkle", "fire", "police", "shift")
+         "comet", "sparkle", "fire", "police", "shift", "xmas", "candy")
 
 DEFAULT_STATE = {
     "mode": "rainbow",
@@ -222,6 +222,25 @@ class Animator:
 
         if mode == "shift":
             return self._shift(rpm, now, c, p)
+
+        if mode == "xmas":
+            # lampki choinkowe: czerwone / zielone / złote / niebieskie, każda mruga po swojemu
+            pal = ((255, 20, 20), (20, 255, 40), (255, 160, 0), (30, 60, 255), (255, 255, 255))
+            out = []
+            for i in range(n):
+                k = 0.35 + 0.65 * (0.5 + 0.5 * math.sin(p * 3.0 + i * 2.39))
+                if (int(p * 2) + i * 7) % 23 == 0:
+                    k = 1.0
+                out.append(scale(pal[i % len(pal)], k))
+            return out
+
+        if mode == "candy":
+            # laska cukrowa: biało-czerwone paski płynące wzdłuż taśmy
+            out = []
+            for i in range(n):
+                ph = (i / 6.0 - p * 1.5) % 2.0
+                out.append((255, 0, 0) if ph < 1.0 else (255, 200, 200))
+            return out
 
         return [(0, 0, 0)] * n
 

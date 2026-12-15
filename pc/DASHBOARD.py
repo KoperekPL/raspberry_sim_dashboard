@@ -17,6 +17,7 @@ SEND_HZ = 60
 # Tarcze: modern, vintage, classic, sport, marine, neon, carbon, digital, minimal, night
 # Ekrany: proline, f1, endurance, hud, synthwave, orbit, lava, matrix, warp, scope
 # Dziwne: eye, snake, heart, dali, glitch
+# Święta: xmas_santa, xmas_tree, xmas_globe, xmas_sleigh, xmas_sweater
 THEME = ""
 
 # Jeśli prędkość na zegarze będzie ok. 2.24x mniejsza niż na HUD w grze,

@@ -23,6 +23,10 @@ FONT_FILES = {
     ("mono", True): [_DJ + "DejaVuSansMono-Bold.ttf"], ("mono", False): [_DJ + "DejaVuSansMono.ttf"],
     ("cond", True): [_DJ + "DejaVuSansCondensed-Bold.ttf", _DJ + "DejaVuSans-Bold.ttf"],
     ("cond", False): [_DJ + "DejaVuSansCondensed.ttf", _DJ + "DejaVuSans.ttf"],
+    ("condi", True): [_DJ + "DejaVuSansCondensed-BoldOblique.ttf", _DJ + "DejaVuSans-BoldOblique.ttf", _DJ + "DejaVuSans-Bold.ttf"],
+    ("condi", False): [_DJ + "DejaVuSansCondensed-Oblique.ttf", _DJ + "DejaVuSans-Oblique.ttf", _DJ + "DejaVuSans.ttf"],
+    ("seri", True): [_DJ + "DejaVuSerifCondensed-BoldItalic.ttf", _DJ + "DejaVuSerif-BoldItalic.ttf", _DJ + "DejaVuSerif-Bold.ttf"],
+    ("seri", False): [_DJ + "DejaVuSerifCondensed-Italic.ttf", _DJ + "DejaVuSerif-Italic.ttf", _DJ + "DejaVuSerif.ttf"],
     ("seg", True): ["/usr/share/fonts/truetype/dseg/DSEG7Classic-Bold.ttf", _DJ + "DejaVuSansMono-Bold.ttf"],
     ("seg", False): ["/usr/share/fonts/truetype/dseg/DSEG7Classic-Regular.ttf", _DJ + "DejaVuSansMono.ttf"],
 }

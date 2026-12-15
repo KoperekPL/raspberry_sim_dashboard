@@ -48,6 +48,7 @@ except ImportError:
 import layouts as Lay
 import themes as T
 import weird as Wd
+import xmas as Xm
 
 # ===================== KONFIGURACJA =====================
 UDP_PORT = 5005                       # telemetria + komendy z PC
@@ -126,8 +127,9 @@ LED_MODES = [
     ("cycle", "CYKL KOLORÓW"), ("comet", "KOMETA"),
     ("sparkle", "ISKRY"), ("fire", "OGIEŃ"),
     ("police", "POLICJA"), ("shift", "OBROTY (RPM)"),
+    ("xmas", "ŚWIĘTA"), ("candy", "CUKIEREK"),
 ]
-LED_MODES_WITHOUT_COLOR = ("off", "rainbow", "cycle", "fire", "police")
+LED_MODES_WITHOUT_COLOR = ("off", "rainbow", "cycle", "fire", "police", "xmas", "candy")
 PRESET_COLORS = [
     (255, 0, 0), (255, 90, 0), (255, 200, 0), (0, 255, 0), (0, 255, 200),
     (0, 120, 255), (0, 0, 255), (150, 0, 255), (255, 0, 140), (255, 255, 255),
@@ -176,9 +178,11 @@ font_tiny = T.get_font("sans", H * 0.028, bold=False)
 
 SKINS = [(t["name"], t["label"], "gauge") for t in T.THEMES] + \
         [(l["name"], l["label"], "layout") for l in Lay.LAYOUTS] + \
-        [(x["name"], x["label"], "weird") for x in Wd.WEIRD]
+        [(x["name"], x["label"], "weird") for x in Wd.WEIRD] + \
+        [(x["name"], x["label"], "xmas") for x in Xm.XMAS]
 SKIN_KIND = {n: k for n, _, k in SKINS}
-FULLSCREEN_DRAW = {**{l["name"]: l["draw"] for l in Lay.LAYOUTS}, **{x["name"]: x["draw"] for x in Wd.WEIRD}}
+FULLSCREEN_DRAW = {**{l["name"]: l["draw"] for l in Lay.LAYOUTS}, **{x["name"]: x["draw"] for x in Wd.WEIRD},
+                   **{x["name"]: x["draw"] for x in Xm.XMAS}}
 SHOW_TIMES = [True]     # ustawienie "czasy na tarczach" (lista = zmienna współdzielona z App)
 SKIN_NAMES = [n for n, _, _ in SKINS]
 SKIN_LABEL = {n: lbl for n, lbl, _ in SKINS}
@@ -1309,8 +1313,8 @@ class App:
         m = int(W * 0.03)
         self.button((m, int(H * 0.02), int(W * 0.15), int(H * 0.095)), "< WSTECZ",
                     lambda: setattr(self, "mode", self.themes_return), font=font_small)
-        tabw = int(W * 0.17)
-        tabs = (("gauge", "TARCZE"), ("layout", "EKRANY"), ("weird", "DZIWNE"))
+        tabw = int(W * 0.14)
+        tabs = (("gauge", "TARCZE"), ("layout", "EKRANY"), ("weird", "DZIWNE"), ("xmas", "ŚWIĘTA"))
         tx0 = (W - (len(tabs) * tabw + (len(tabs) - 1) * 8)) // 2
         for i, (tab, label) in enumerate(tabs):
             self.button((tx0 + i * (tabw + 8), int(H * 0.02), tabw, int(H * 0.095)), label,

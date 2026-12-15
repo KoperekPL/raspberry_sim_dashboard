@@ -10,7 +10,7 @@ Przykłady:
   python LED.py status                      # pokaż aktualne ustawienia
   python LED.py rainbow --ip 127.0.0.1      # uruchomione na samym RPi
 
-Tryby: off, static, breathe, rainbow, cycle, comet, sparkle, fire, police, shift
+Tryby: off, static, breathe, rainbow, cycle, comet, sparkle, fire, police, shift, xmas, candy
 """
 import argparse
 import json
@@ -19,7 +19,7 @@ import socket
 RPI_IP = "192.168.0.112"
 LED_PORT = 5006
 MODES = ("off", "static", "breathe", "rainbow", "cycle",
-         "comet", "sparkle", "fire", "police", "shift")
+         "comet", "sparkle", "fire", "police", "shift", "xmas", "candy")
 
 
 def parse_color(text):

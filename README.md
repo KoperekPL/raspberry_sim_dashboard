@@ -85,10 +85,11 @@ W `DASHBOARD.py` i `LED.py` ustaw `RPI_IP` (domyślnie `192.168.0.112`). Zapora 
 
 ## Ekrany dashboardu
 
-Do wyboru jest 25 skórek w trzech zakładkach:
+Do wyboru jest 30 skórek w czterech zakładkach:
 - **TARCZE**: klasyczne dwa zegary w 10 stylach. Przycisk **CZASY: WŁ/WYŁ** chowa pasek czasów okrążeń, a wtedy zegary są większe i wyśrodkowane,
 - **EKRANY**: 10 pełnoekranowych układów,
-- **DZIWNE**: 5 kompletnie pojechanych zegarów.
+- **DZIWNE**: 5 kompletnie pojechanych zegarów,
+- **ŚWIĘTA**: 5 świątecznych ekranów.
 
 Wyboru dokonujesz:
 - w menu przyciskiem **TARCZE**,
@@ -132,6 +133,20 @@ Nowy ekran dodajesz, pisząc funkcję `draw_xxx(surf, d, now, dt)` w `layouts.py
 | **ZEGAR DALEGO** (`dali`) | topniejący zegar na pustyni: tarcza, cyfry i wskazówki spływają tym bardziej, im wyższe obroty |
 | **GLITCH** (`glitch`) | uszkodzony ekran: przesunięte kanały RGB, porwane paski i śmieci w pamięci rosną z obrotami, przy redline „FATAL ERROR” |
 
+### Święta
+
+![święta](docs/xmas.png)
+
+| Nazwa | Opis |
+|---|---|
+| **MIKOŁAJ** (`xmas_santa`) | obrotomierz w czapce Mikołaja, ośnieżone panele z soplami, sanie przelatują na tle księżyca tym szybciej, im szybciej płyniesz, girlanda lampek działa jak shift-light, a śnieg zwiewa wiatr zależny od prędkości |
+| **CHOINKA** (`xmas_tree`) | bombki zapalają się od dołu z obrotami, gwiazda na czubku wybucha przy redline, prędkość na wielkim prezencie, czasy na liście do Mikołaja |
+| **ŚNIEŻNA KULA** (`xmas_globe`) | prędkość w śnieżnej kuli, śnieg w środku wiruje tym mocniej, im wyższe obroty, a przy redline kula się trzęsie |
+| **SANIE** (`xmas_sleigh`) | sanie nad wioską pod zorzą polarną, krajobraz przewija się z prędkością łodzi, sanie podskakują w rytm obrotów, przy redline „TURBO RENIFERY!” |
+| **SWETER** (`xmas_sweater`) | brzydki świąteczny sweter: obroty, prędkość i czas wydziergane oczkami, renifery i śnieżynki ze ściegów |
+
+Taśma LED ma dwa nowe tryby: **ŚWIĘTA** (mrugające lampki choinkowe) i **CUKIEREK** (biało-czerwone paski jak laska cukrowa).
+
 ## Tarcze zegarów
 
 Do wyboru jest 10 tarcz: **NOWOCZESNA, VINTAGE, KLASYCZNA, SPORT, MARINE, RETRO NEON, CARBON, CYFROWA, MINIMAL, NOCNA**.
@@ -144,7 +159,7 @@ Własną tarczę dodajesz, dopisując słownik do listy `THEMES_OVERRIDES` w `th
 
 ## Tryby LED
 
-`WYŁĄCZ`, `STAŁY`, `ODDECH`, `TĘCZA`, `CYKL KOLORÓW`, `KOMETA`, `ISKRY`, `OGIEŃ`, `POLICJA` oraz **`OBROTY (RPM)`**. Ten ostatni to shift-light: w trybie dashboardu pasek rośnie z obrotami (zielony → żółty → czerwony) i miga na niebiesko przy redline. Bez danych z PC delikatnie świeci wybranym kolorem.
+`WYŁĄCZ`, `STAŁY`, `ODDECH`, `TĘCZA`, `CYKL KOLORÓW`, `KOMETA`, `ISKRY`, `OGIEŃ`, `POLICJA`, `ŚWIĘTA`, `CUKIEREK` oraz **`OBROTY (RPM)`**. Ten ostatni to shift-light: w trybie dashboardu pasek rośnie z obrotami (zielony → żółty → czerwony) i miga na niebiesko przy redline. Bez danych z PC delikatnie świeci wybranym kolorem.
 
 Ustawienia zapisują się w `~/.config/ledd/state.json` i są przywracane po restarcie.
 
