@@ -93,7 +93,7 @@ Do wyboru jest 30 skórek w czterech zakładkach:
 
 Wyboru dokonujesz:
 - w menu przyciskiem **TARCZE**,
-- na dashboardzie po dotknięciu ekranu: pojawiają się przyciski **< MENU / NASTĘPNY / EKRAN**, które chowają się po 4 sekundach,
+- na dashboardzie po dotknięciu ekranu: pojawiają się przyciski **< MENU / NASTĘPNY / EKRAN**, które chowają się po 4 sekundach. Do menu wrócisz też w każdej chwili małym przyciskiem **wstecz** (strzałka w lewym górnym rogu),
 - z PC: ustaw `THEME` w `DASHBOARD.py` albo wyślij `{"cmd": "theme", "name": "warp"}` (zamiast nazwy możesz podać `"next"` lub `"prev"`).
 
 Wybór zapisuje się w `~/.config/pi-launcher/settings.json`.

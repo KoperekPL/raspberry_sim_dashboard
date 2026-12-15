@@ -1254,9 +1254,29 @@ class App:
         s = render_fit(font_tiny, status, SUBTEXT_COLOR, W - 20)
         screen.blit(s, s.get_rect(center=(W // 2, int(H * 0.94))))
 
+    def back_button_surface(self):
+        """Półprzezroczyste kółko ze strzałką - zawsze widoczny przycisk powrotu na dashboardzie."""
+        if getattr(self, "_back_btn", None) is None:
+            d = int(H * 0.11)
+            surf = pygame.Surface((d, d), pygame.SRCALPHA)
+            pygame.draw.circle(surf, (0, 0, 0, 150), (d // 2, d // 2), d // 2)
+            pygame.draw.circle(surf, (255, 255, 255, 150), (d // 2, d // 2), d // 2, max(2, d // 22))
+            a = d * 0.22
+            pygame.draw.polygon(surf, (255, 255, 255, 230), [(d * 0.30, d / 2), (d * 0.30 + a * 1.3, d / 2 - a * 1.1),
+                                                              (d * 0.30 + a * 1.3, d / 2 + a * 1.1)])
+            pygame.draw.rect(surf, (255, 255, 255, 230), (d * 0.48, d / 2 - d * 0.07, d * 0.26, d * 0.14))
+            self._back_btn = surf
+        return self._back_btn
+
     def draw_dash(self, now):
         dt = min(0.1, now - self.last_frame)
         render_skin(screen, self.skin, self.dash.view, now, dt)
+        # stały przycisk WSTECZ (lewy górny róg), pole dotyku większe niż samo kółko
+        btn = self.back_button_surface()
+        pos = (int(H * 0.02), int(H * 0.02))
+        screen.blit(btn, pos)
+        self.hits.append((pygame.Rect(0, 0, pos[0] * 2 + btn.get_width() + int(H * 0.03),
+                                      pos[1] * 2 + btn.get_height() + int(H * 0.03)), self.go_menu))
         if now < self.dash_ui_until:
             bw, bh = int(W * 0.16), int(H * 0.11)
             y = H - bh - int(H * 0.02)
